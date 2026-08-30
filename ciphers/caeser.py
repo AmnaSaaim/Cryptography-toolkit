@@ -34,7 +34,8 @@ while True:
     print("================================")
     print("1. Encrypt")
     print("2. Decrypt")
-    print("3. Exit")
+    print("3. Brute Force Caesar Cipher")
+    print("4. Exit")
 
     choice = input("Choose an option: ")
 
@@ -61,8 +62,18 @@ while True:
         print("Decrypted message:", decrypted)
 
     elif choice == "3":
+        message = input("Enter encrypted message: ")
+
+        print("\nPossible decryptions:")
+        print("-" * 40)
+
+        for shift in range(26):
+            decrypted = decrypt(message, shift)
+            print(f"Shift {shift:2}: {decrypted}")
+
+    elif choice == "4":
         print("Exiting Caesar Cipher...")
         break
 
     else:
-        print("Invalid option. Please choose 1, 2, or 3.")
+        print("Invalid option. Please choose 1, 2, 3, or 4.")
